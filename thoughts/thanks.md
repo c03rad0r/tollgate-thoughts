@@ -19,6 +19,8 @@ work, credited by area rather than by title.
 - **[hzrd149](https://github.com/hzrd149)** — contributing to the idea of serving the captive portal
   as a Nostr client that uses the router's HTTP ports as transport.
 - **Ritik (Rits1272)** — the MPTCP bonding server and per-operator mint orchestration.
+- **[arinc9](https://github.com/arinc9)** — bringing multi-WAN bonding to our attention and helping us
+  get started with it.
 - **freaky (fr34aky)** — FIPS exit nodes and mobile-gateway enforcement.
 - **[jmcorgan](https://github.com/jmcorgan)** — built and maintains
   [FIPS](https://github.com/jmcorgan/fips), the mesh networking stack several of these notes depend
