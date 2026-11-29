@@ -11,7 +11,8 @@ TollGate is built by more people than the applicant. These are the contributions
 work, credited by area rather than by title.
 
 - **Amperstrand (DNS4SATs)** — physical test automation, interoperability testing, `microfips`, and
-  SparsePool.
+  SparsePool; and for pointing out that captive portals and bearer instruments like Cashu could be
+  useful together.
 - **SatsAndSports** — the Spilman channel work in Cashu.
 - **Origami74** — FIPS, `tollgate-rs`, `tollgate-suite-wrt` and `tollgate-fleet`; showing that
   compiling a binary for a router can be easy; the idea of running a Nostr client in the captive
@@ -29,6 +30,7 @@ work, credited by area rather than by title.
 - **Whisperhash** — the range tests in Madeira.
 - **[imaginator](https://github.com/imaginator)** — helped me get started with OpenWrt.
 - **gzuuus** — early workarounds from before there was an ecash wallet on the router.
+- **[dni](https://github.com/dni)** — making LNURLcash.
 - **SovEng (Sovereign Engineering)** — for the encouragement to work on this.
 - **[murdawkmedia](https://github.com/murdawkmedia)** — the Lightning operation journal, the NIP-47
   and LNbits wallet clients, and upstream and captive-portal fixes.
