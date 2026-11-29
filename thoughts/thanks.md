@@ -38,10 +38,11 @@ work, credited by area rather than by title.
 
 Too many people have helped with kind, patient, specific contributions — a bug report, a router to
 test on, a translation, the right explanation at the right moment — for a list to do justice to
-them. If you helped and you are not here, that is the list being short, not the help being small.
+them.
 
-The full record, with boundaries about what each person does and does not own, lives in the
-repository.
+This is a living list, and it is missing people. If you helped and you are not here, we are sorry
+about that: [add yourself with a pull request](https://github.com/c03rad0r/tollgate-thoughts/edit/main/thoughts/thanks.md),
+or tell us and we will add you. The list should keep growing.
 
 ---
 
