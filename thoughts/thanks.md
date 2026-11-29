@@ -16,6 +16,8 @@ work, credited by area rather than by title.
 - **Origami74** — FIPS, `tollgate-rs`, `tollgate-suite-wrt` and `tollgate-fleet`; showing that
   compiling a binary for a router can be easy; the idea of running a Nostr client in the captive
   portal; and patiently rebuilding TollGate in `tollgate-module-basic-go` with us.
+- **[hzrd149](https://github.com/hzrd149)** — contributing to the idea of serving the captive portal
+  as a Nostr client that uses the router's HTTP ports as transport.
 - **Ritik (Rits1272)** — the MPTCP bonding server and per-operator mint orchestration.
 - **freaky (fr34aky)** — FIPS exit nodes and mobile-gateway enforcement.
 - **[jmcorgan](https://github.com/jmcorgan)** — built and maintains

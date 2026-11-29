@@ -1,6 +1,6 @@
 ---
 title: "Thoughts"
-description: "What TollGate is building, where each piece stands, and where to start if you want to help."
+description: "How TollGate is developing, where each piece stands, and where to start if you want to help."
 status: "index"
 date: 2026-11-29
 ---
