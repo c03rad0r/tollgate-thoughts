@@ -43,7 +43,7 @@ settle later.
 ## Status
 
 **External prototype.** SparsePool is a real community project and a real research direction. It is not
-a shipped TollGate feature, and it is not part of the grant's committed deliverables.
+a shipped TollGate feature, and it is not part of the TollGate roadmap.
 
 ## What is still open
 

@@ -45,7 +45,7 @@ that out separately: [What does a balloon network cost?](./balloon-cost-model.md
 ## Status
 
 **Experimental.** The radio and UDP work is lab-validated. The balloon link is not. A first board exists,
-but there is no flight milestone in this grant and no claim that the link works at distance yet.
+but there is no flight milestone yet and no claim that the link works at distance.
 
 ## What is still open
 

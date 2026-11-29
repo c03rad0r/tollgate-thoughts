@@ -41,7 +41,7 @@ connectivity in places where the value per byte is high.
 
 **Prototype / direction.** The ESP32 portal and throughput test exist. The ehash/bitaxe voucher flow is
 prototyped but far from something a normal user can rely on. This is deliberately not the headline of
-the grant; it is part of the maintenance work and adjacent experimentation.
+the work; it is part of the maintenance and adjacent experimentation.
 
 ## What is still open
 

@@ -50,8 +50,8 @@ rather than absorbing the cost silently.
 ## Status
 
 **Research prototype.** The design and host evidence exist. Production integration, exact frame
-classes, embedded durability and real radio timing remain open. This is the forward workstream in the
-grant, not the reason for it.
+classes, embedded durability and real radio timing remain open. This is forward work, not the reason the
+project exists.
 
 ## What is still open
 

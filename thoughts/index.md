@@ -44,17 +44,6 @@ your kind of problem, that is the point of publishing them.
 | Specs and docs | [`tollgate`](https://github.com/OpenTollGate/tollgate) | the TIP, HTTP, NOSTR and WIFI specs |
 | Bitcoin and mining | [Amperstrand](https://github.com/Amperstrand), [`bitaxe`](https://github.com/skot/bitaxe) | nonces, ehash, templates |
 
-## Open questions
-
-### [What we still don't know](./unknowns.md)
-
-Every number in the balloon notes is arithmetic on an assumption. This page lists all thirty, ranks
-them by what resolving each would change, and describes the experiment that settles it. Two of them
-can be closed without flying anything.
-
-*Code: [`balloon-fresh`](https://github.com/felixfelix-bot/balloon-fresh) ·
-[`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration)*
-
 ## Access and payment
 
 ### [Mint on the TollGate](./mint-on-gate.md)
@@ -162,6 +151,17 @@ connectivity no longer has to be continuous to be worth paying for.
 *Code: [Amperstrand (DNS4SATs)](https://github.com/Amperstrand) ·
 [`tollgate`](https://github.com/OpenTollGate/tollgate)*
 
+## Open questions
+
+### [What we still don't know](./unknowns.md)
+
+Every number in the balloon notes is arithmetic on an assumption. This page lists all thirty, ranks
+them by what resolving each would change, and describes the experiment that settles it. Two of them
+can be closed without flying anything.
+
+*Code: [`balloon-fresh`](https://github.com/felixfelix-bot/balloon-fresh) ·
+[`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration)*
+
 ## How we work
 
 We are stewards, not leads. There is no hierarchy to join; there are seams to take. Pick an area,
@@ -179,16 +179,11 @@ skills, or message me on Nostr at
 
 - **In use** — running in real deployments or daily use.
 - **Prototype** — code exists, but it is not a shipped feature.
-- **External prototype** — built by a contributor outside this grant.
+- **External prototype** — built by a contributor outside the core team.
 - **Lab-validated** — tested on hardware or in a lab, but not landed.
 - **Direction** — design/research intent, not a commitment.
 - **Packaging** — the software exists; the work is landing and maintaining distribution.
 - **Model** — arithmetic on stated assumptions, not a measurement.
-
-## What this is not
-
-Not a second grant application, and not a roadmap that outranks the maintenance work. These are the
-directions that keeping TollGate alive makes possible.
 
 ---
 
