@@ -18,7 +18,8 @@ work, credited by area rather than by title.
   compiling a binary for a router can be easy; the idea of running a Nostr client in the captive
   portal; and rebuilding TollGate in `tollgate-module-basic-go` with us.
 - **[hzrd149](https://github.com/hzrd149)** — contributing to the idea of serving the captive portal
-  as a Nostr client that uses the router's HTTP ports as transport.
+  as a Nostr client that uses the router's HTTP ports as transport; and making
+  [Wifistr](https://github.com/hzrd149/wifistr).
 - **Ritik (Rits1272)** — the MPTCP bonding server and per-operator mint orchestration.
 - **[arinc9](https://github.com/arinc9)** — bringing multi-WAN bonding to our attention and helping us
   get started with it.
