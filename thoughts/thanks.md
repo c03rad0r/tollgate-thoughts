@@ -20,9 +20,6 @@ work, credited by area rather than by title.
 - **Whisperhash** — the range tests in Madeira.
 - **[imaginator](https://github.com/imaginator)** — helped me get started with OpenWrt.
 - **gzuuus** — early workarounds from before there was an ecash wallet on the router.
-
-## Also credited
-
 - **[murdawkmedia](https://github.com/murdawkmedia)** — the Lightning operation journal, the NIP-47
   and LNbits wallet clients, and upstream and captive-portal fixes.
 - **[alexxie16](https://github.com/alexxie16)** — Lightning checkout in the captive portal, local
@@ -34,6 +31,8 @@ work, credited by area rather than by title.
   and GUI, and the idea of client-side rendering in a captive portal.
 - **[delcin-raj](https://github.com/orgs/OpenTollGate/people/delcin-raj)** — the app and merchant
   client: the payment endpoint, CDK wallet integration and WiFi details.
+- **[felixfelix-bot](https://github.com/felixfelix-bot)** — automation and a lot of the grunt work:
+  builds, test runs, small fixes, and the long tail of maintenance.
 
 ## This list is incomplete
 
