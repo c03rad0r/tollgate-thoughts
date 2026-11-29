@@ -118,7 +118,9 @@ def main() -> int:
           </main>
           <footer class="site">
             <p>Thoughts on TollGate — maintenance first. Canonical at
-            <a href="{BASE}">c03rad0r.github.io/tollgate-thoughts</a>.</p>
+            <a href="{BASE}">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
           </footer>
         </div>
         <script>
