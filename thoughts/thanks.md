@@ -15,7 +15,7 @@ work, credited by area rather than by title.
 - **SatsAndSports** — the Spilman channel work in Cashu.
 - **Origami74** — FIPS, `tollgate-rs`, `tollgate-suite-wrt` and `tollgate-fleet`; showing that
   compiling a binary for a router can be easy; the idea of running a Nostr client in the captive
-  portal; and patiently rebuilding TollGate in `tollgate-module-basic-go` with us.
+  portal; and rebuilding TollGate in `tollgate-module-basic-go` with us.
 - **[hzrd149](https://github.com/hzrd149)** — contributing to the idea of serving the captive portal
   as a Nostr client that uses the router's HTTP ports as transport.
 - **Ritik (Rits1272)** — the MPTCP bonding server and per-operator mint orchestration.
