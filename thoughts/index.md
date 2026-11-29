@@ -164,11 +164,12 @@ connectivity no longer has to be continuous to be worth paying for.
 
 ## How we work
 
-I am a steward, not a lead. There is no hierarchy to join; there are seams to take. Pick an area,
-document the seam, publish the test, and I will credit the work and stay available. Decisions move by
-rough consensus, not by asserting things onto each other.
+We are stewards, not leads. There is no hierarchy to join; there are seams to take. Pick an area,
+document the seam, and publish the test. Decisions move by rough consensus, not by asserting things
+onto each other. We will try to embrace you, credit your contributions and encourage you to keep
+going.
 
-The people whose work this is built on are on the [Thanks](./thanks.md) page.
+Some of the people whose work this is built on are on the [Thanks](./thanks.md) page.
 
 If you want to help and do not know where to start: open an issue on the repository closest to your
 skills, or message me on Nostr at
