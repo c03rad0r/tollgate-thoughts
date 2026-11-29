@@ -13,10 +13,10 @@ work, credited by area rather than by title.
 - **Amperstrand (DNS4SATs)** — physical test automation, interoperability testing, `microfips`, and
   SparsePool; and for pointing out that captive portals and bearer instruments like Cashu could be
   useful together.
-- **SatsAndSports** — the Spilman channel work in Cashu.
 - **Origami74** — FIPS, `tollgate-rs`, `tollgate-suite-wrt` and `tollgate-fleet`; showing that
   compiling a binary for a router can be easy; the idea of running a Nostr client in the captive
   portal; and rebuilding TollGate in `tollgate-module-basic-go` with us.
+- **SatsAndSports** — the Spilman channel work in Cashu.
 - **[hzrd149](https://github.com/hzrd149)** — contributing to the idea of serving the captive portal
   as a Nostr client that uses the router's HTTP ports as transport; and making
   [Wifistr](https://github.com/hzrd149/wifistr).
