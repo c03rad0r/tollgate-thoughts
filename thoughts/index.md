@@ -17,7 +17,7 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Twelve notes, five themes. **Access and payment** covers how a gate sells: a mint on the router,
+Thirteen notes, six themes. **Access and payment** covers how a gate sells: a mint on the router,
 bonding several uplinks, and getting the software into the OpenWrt feed. **Transport** covers where
 the link goes: FIPS identities instead of allocated addresses, research into metering the transport
 itself, and
@@ -27,7 +27,8 @@ radios that reach further than Wi-Fi.
 a fleet costs, and what that buys compared with fibre or Starlink. **Hardware** covers the cheap end,
 an ESP32 gate and the bitaxe miner that already runs one. **Bitcoin** is the synergy that makes the
 economics work: nonces are tiny and valuable, so a link does not have to be fast to be worth paying
-for.
+for. **Build and test** is the machinery underneath all of it: four test venues, a bench with serial
+consoles, and a two-minute cycle that runs before a person looks at anything.
 
 Each note ends with what is still open and which repository to look at. If one of them sounds like
 your kind of problem, that is the point of publishing them.
@@ -150,6 +151,16 @@ connectivity no longer has to be continuous to be worth paying for.
 
 *Code: [Amperstrand (DNS4SATs)](https://github.com/Amperstrand) ·
 [`tollgate`](https://github.com/OpenTollGate/tollgate)*
+
+## Build and test
+
+### [The machines that test the machines](./testing.md)
+
+A commit is tested by four venues before a person touches a router: QEMU, an Android VM, a cloud VM
+and the physical bench. A full reinstall cycle is two minutes ten seconds, and nobody is watching it.
+
+*Code: [`physical-router-test-automation`](https://github.com/OpenTollGate/physical-router-test-automation) ·
+[`merchant-routing-engine`](https://gitworkshop.dev/npub1nng5mxkdh2mu593twukfr7j3fk5wxfy0v8ujf0e5g8nwwtzlphhqksqpew/relay.ngit.dev/merchant-routing-engine)*
 
 ## Open questions
 
