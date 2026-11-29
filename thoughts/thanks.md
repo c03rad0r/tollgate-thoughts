@@ -43,6 +43,8 @@ work, credited by area rather than by title.
   and GUI, and the idea of client-side rendering in a captive portal.
 - **[delcin-raj](https://github.com/orgs/OpenTollGate/people/delcin-raj)** — the app and merchant
   client: the payment endpoint, CDK wallet integration and WiFi details.
+- **lez** — helping to get TollGate off the ground in the beginning.
+- **B** — for all the encouragement.
 - **[felixfelix-bot](https://github.com/felixfelix-bot)** — our own automation account, not a person.
   It runs builds, tests and some of the tedious tidying, imperfectly. It is listed for honesty, not
   for credit; the credit worth having belongs to the people above.

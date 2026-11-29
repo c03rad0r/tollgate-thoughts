@@ -1,23 +1,23 @@
 :root {
-  --bg: #0b0b0e;
-  --surface: #131318;
-  --line: #24242c;
-  --text: #ececf1;
-  --muted: #9b9ba7;
+  --bg: #3b0764;          /* nostr purple, dark */
+  --surface: #4c1d95;
+  --line: rgba(247, 147, 26, 0.28);
+  --text: #f7931a;        /* bitcoin orange */
+  --muted: #fbbf24;
   --accent: #f7931a;
-  --accent-2: #8b5cf6;
-  --accent-2-text: #a78bfa;
+  --accent-2: #fbbf24;
+  --accent-2-text: #fbbf24;
   --radius: 14px;
 }
 
 :root[data-theme="light"] {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --line: #e4e1da;
-  --text: #16161a;
-  --muted: #5f5f6b;
-  --accent: #7c3aed;
-  --accent-2: #f7931a;
+  --bg: #f7931a;          /* bitcoin orange */
+  --surface: #f9a63a;
+  --line: rgba(59, 7, 100, 0.30);
+  --text: #3b0764;        /* nostr purple, deep */
+  --muted: #4c1d95;
+  --accent: #3b0764;
+  --accent-2: #6d28d9;
   --accent-2-text: #6d28d9;
 }
 
@@ -207,17 +207,18 @@ h3 a:hover { color: var(--accent); }
 p { margin: 0 0 1.05em; }
 
 a {
-  color: var(--accent);
+  color: var(--accent-2-text);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 
-a:hover, a:visited { color: var(--accent-2-text); }
+a:hover { text-decoration-thickness: 2px; }
+a:visited { opacity: 0.82; }
 
 :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 3px; }
 
-::selection { background: var(--accent-2); color: #fff; }
+::selection { background: var(--accent-2); color: var(--bg); }
 
 strong { font-weight: 650; }
 
@@ -293,7 +294,7 @@ code {
 }
 
 pre {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--bg) 86%, #000 14%);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
   border-radius: 10px;
