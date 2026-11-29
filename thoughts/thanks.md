@@ -25,6 +25,7 @@ work, credited by area rather than by title.
 - **Whisperhash** — the range tests in Madeira.
 - **[imaginator](https://github.com/imaginator)** — helped me get started with OpenWrt.
 - **gzuuus** — early workarounds from before there was an ecash wallet on the router.
+- **SovEng (Sovereign Engineering)** — for the encouragement to work on this.
 - **[murdawkmedia](https://github.com/murdawkmedia)** — the Lightning operation journal, the NIP-47
   and LNbits wallet clients, and upstream and captive-portal fixes.
 - **[alexxie16](https://github.com/alexxie16)** — Lightning checkout in the captive portal, local
