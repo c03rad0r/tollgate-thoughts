@@ -1,6 +1,6 @@
 ---
 title: "Mint on the TollGate"
-description: "Issuing access credits on the router so neighbours can buy megabytes before they learn what ecash is."
+description: "Issuing megabytes on the router, sold for cash, so onboarding needs no wallet — with a voluntary swap to sats later."
 status: "direction / early prototype"
 date: 2026-11-28
 ---
@@ -9,56 +9,62 @@ date: 2026-11-28
 
 ## What it is
 
-A mint on the TollGate means running a Cashu mint on the router itself and issuing credits denominated
-in **megabytes** or minutes of access. The operator is not issuing general-purpose money. They are
-issuing a local claim on the service they already provide: “this voucher is worth this much transit.”
+A mint on the TollGate means running a Cashu mint on the router and issuing credits in megabytes or
+minutes of access. The operator sells them for cash at the counter.
 
-That distinction matters. A bandwidth voucher does not need to be backed by Lightning to be useful
-inside one gate. It needs to be accepted by that gate and redeemable according to its rules. If the
-holder later wants to sell it, transfer it, or use it across gates, they need a settlement network with
-wider fungibility — Lightning and Bitcoin.
+The buyer does not need a wallet, an app, an exchange account, or any understanding of Bitcoin. They
+hand over money and get a voucher that buys transit.
 
-## What exists today
+## Why it matters: the funnel
 
-The idea is early. The current OpenWrt implementation can run the gate and handle payment flows, and
-Cashu/CDK work is already part of the stack. Running a mint directly on a router, with a simple
-operator experience and safe storage, is not a shipped feature.
+Buying internet with ecash today means a chain of steps: open an account at a KYC exchange, buy
+bitcoin, move it to Lightning, install a Cashu wallet, receive ecash, then find a gate that accepts
+it. Every step loses people. The last one loses almost everyone, because it assumes all the earlier
+ones succeeded.
 
-The adoption logic is already visible: at events, the hardest part of onboarding is often not the
-portal or the Wi-Fi. It is teaching someone what ecash is, where to get it, and why they should care.
-A local mint lets the operator say “buy megabytes” first and explain the money layer later.
+A mint on the router collapses the whole path into one step. The operator is the mint and the
+merchant. Cash in, megabytes out. Nobody has to be taught anything at the point of sale.
 
-## Why it matters to TollGate and adoption
+That is the adoption argument. It is not about fungibility. It is about how many things a person must
+learn before their first working connection.
 
-The first transaction should be as simple as buying a prepaid data voucher. A neighbour does not need
-to understand mints, keys, or Lightning to buy access from a router. They need a QR code, a price, and
-a working connection.
+## The way out is voluntary
 
-That lowers the barrier for the operator too. The operator can issue local credits without becoming a
-custodian of Bitcoin or running a general-purpose financial service. The claim is scoped to the access
-they sell. When users want to move value outside that relationship, the wider Bitcoin/Cashu ecosystem
-takes over.
+The vouchers are not a dead end, and that is what makes the onboarding argument safe.
+
+[Granola](https://github.com/brenorb/granola) is a cross-mint atomic swap layer over Cashu: two
+parties swap tokens from different mints, coordinated over Nostr, with the same hash locking both legs
+so neither side can walk away with both. A holder who later wants sats instead of megabytes can swap
+with someone who wants access. The operator never becomes a custodian of Bitcoin, and nobody has to
+explain mints at the counter.
+
+Granola is a testnet proof of concept today. This is a design direction, not a shipped settlement
+path.
+
+## What it is not
+
+Not a bank and not a general-purpose mint. The operator holds no customer bitcoin. The float is
+bounded by prepaid access the operator already sells, and the voucher is a claim on that access rather
+than a claim on sats.
 
 ## Status
 
-**Direction / early prototype.** The surrounding payment and gateway pieces exist, but an on-router
-mint with a clean operator and user experience is not delivered. This is an adoption direction, not a
-committed grant deliverable.
+**Direction / early prototype.** The surrounding payment and gateway pieces exist. An on-router mint
+with a clean operator and user experience is not delivered.
 
 ## What is still open
 
-The surrounding payment pieces exist. The mint on the router does not:
-
-- a mint with storage that survives a power cut
-- an operator flow a non-technical person can finish
-- a clear line between local credits and anything fungible
-- settlement when the holder wants to leave
+- mint state that survives a power cut and an upgrade
+- an operator flow a non-technical person can finish, including cash handling
+- a bounded float, with clear terms for outstanding vouchers
+- the swap path once Granola leaves testnet
 
 ## Get involved
 
 - [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) — the gate.
 - [`cashubtc/cdk`](https://github.com/cashubtc/cdk) — the mint library.
 - [Ritik's](https://github.com/Rits1272) [`tg-mint-orchestrator`](https://github.com/Rits1272/tg-mint-orchestrator) — per-operator mint deployment.
+- [`granola`](https://github.com/brenorb/granola) — cross-mint swaps, testnet.
 - If you have run a mint, the failure modes are the interesting part.
 
 Issues and questions: open one in the repo, or message me on Nostr (`npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw`, also in the [index](./index.md#how-we-work)).

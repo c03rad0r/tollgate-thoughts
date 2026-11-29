@@ -7,7 +7,7 @@ date: 2026-11-29
 
 # What we still don't know
 
-Every cost figure in these notes is arithmetic on assumptions. This page lists the assumptions, what
+Every cost or capability claim in these notes is arithmetic on assumptions. This page lists the assumptions, what
 each one moves, and the experiment that would settle it.
 
 It is published because a list of unknowns is more useful shared: if one of these is your kind of
@@ -102,6 +102,13 @@ swing on an unmeasured number outranks a 5% refinement of a measured one.
 |---|---|---|---|---|
 | U29 | Starlink per-beam capacity and density | the comparison chart | 0.02–0.2 Mbps/km², a range | FCC filings, public measurements |
 | U30 | Fibre and WISP cost-per-km² basis | the comparison chart | national averages | national statistics |
+
+### G. Mint on the router
+
+| ID | Unknown | Moves | Current | Resolve by |
+|---|---|---|---|---|
+| U31 | Mint durability across power loss and upgrade | whether cash sales are safe | not implemented | one router mint, power-cut and upgrade tests |
+| U32 | Bounded float and voucher terms | how much cash can be taken before the operator is a custodian | no policy | design + one pilot |
 
 ## Sensitivity notes
 

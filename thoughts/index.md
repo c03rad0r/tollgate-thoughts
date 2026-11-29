@@ -7,8 +7,8 @@ date: 2026-11-29
 
 # Thoughts
 
-TollGate lets a network connection be sold for small Cashu payments: no account, no subscription,
-no identity check, no telemetry. A gate meters what it forwards, and the person using the network
+TollGate lets a network connection be sold for small frequent payments: no account, no
+subscription, no identity check, no telemetry. A gate meters what it forwards, and the person using the network
 pays the person providing it.
 
 The hard part is not the idea. It is keeping installed gates working and making them easy enough
@@ -59,8 +59,8 @@ can be closed without flying anything.
 
 ### [Mint on the TollGate](./mint-on-gate.md)
 
-What if the router issued its own money? A local mint can sell megabytes before anyone has heard of
-ecash, so the first transaction becomes as simple as buying a prepaid voucher.
+What if the router issued its own money? Cash in, megabytes out — no wallet, no exchange account, no
+explanation of Bitcoin. And a swap to sats later, if the holder wants it.
 
 *Code: [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) ·
 [`cdk`](https://github.com/cashubtc/cdk) ·
