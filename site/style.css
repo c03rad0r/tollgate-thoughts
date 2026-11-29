@@ -6,6 +6,7 @@
   --muted: #9b9ba7;
   --accent: #f7931a;
   --accent-2: #8b5cf6;
+  --accent-2-text: #a78bfa;
   --radius: 14px;
 }
 
@@ -17,6 +18,7 @@
   --muted: #5f5f6b;
   --accent: #7c3aed;
   --accent-2: #f7931a;
+  --accent-2-text: #6d28d9;
 }
 
 }
@@ -24,6 +26,29 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 360px;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(620px 240px at 18% -12%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(520px 220px at 82% -12%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 70%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 20;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
 
 body {
   margin: 0;
@@ -50,7 +75,8 @@ header.site {
   padding: 16px 0;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--accent), var(--accent-2), transparent) 1;
 }
 
 .mark {
@@ -59,9 +85,12 @@ header.site {
   gap: 9px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--text);
-  text-decoration: none;
   font-size: 17px;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .mark .dot {
@@ -85,7 +114,7 @@ header.site nav a {
   font-size: 14px;
 }
 
-header.site nav a:hover { color: var(--accent); }
+header.site nav a:hover { color: var(--accent-2-text); }
 
 button.theme {
   border: 1px solid var(--line);
@@ -105,15 +134,30 @@ button.theme:hover { color: var(--accent); border-color: var(--accent); }
 main { padding-top: 56px; }
 
 .kicker {
-  margin: 0 0 6px;
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   font-weight: 600;
 }
 
 .kicker:empty { display: none; }
+
+h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
 
 h1 {
   margin: 0 0 10px;
@@ -147,6 +191,10 @@ h2::before {
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
+main > h2:nth-of-type(even)::before {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+}
+
 h3 {
   margin: 36px 0 8px;
   font-size: 1.16rem;
@@ -158,8 +206,18 @@ h3 a:hover { color: var(--accent); }
 
 p { margin: 0 0 1.05em; }
 
-a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:hover { color: var(--accent-2); }
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+a:hover, a:visited { color: var(--accent-2-text); }
+
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 3px; }
+
+::selection { background: var(--accent-2); color: #fff; }
 
 strong { font-weight: 650; }
 
@@ -211,7 +269,8 @@ th {
   color: var(--muted);
   font-weight: 600;
   padding: 0 10px 8px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--accent), var(--accent-2), transparent) 1;
 }
 
 td {
