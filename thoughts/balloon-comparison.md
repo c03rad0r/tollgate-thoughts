@@ -96,7 +96,7 @@ The comparison is arithmetic on published prices:
 - [`make_cost_figures.py`](diagrams/make_cost_figures.py) — the figures, if you want to change an
   assumption and rerun them.
 
-Issues and questions: open one in the repo, or message me on Nostr (`npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw`, also in the [index](./index.md#how-we-work)).
+Issues and questions: open one in the repo, or message the TollGate team on Nostr (`npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv`, also in the [index](./index.md#how-we-work)).
 
 ---
 

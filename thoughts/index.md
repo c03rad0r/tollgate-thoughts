@@ -172,8 +172,8 @@ going.
 Some of the people whose work this is built on are on the [Thanks](./thanks.md) page.
 
 If you want to help and do not know where to start: open an issue on the repository closest to your
-skills, or message me on Nostr at
-`npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw`.
+skills, or message the TollGate team on Nostr at
+`npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv`.
 
 ## Status labels
 
