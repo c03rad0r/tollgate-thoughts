@@ -16,6 +16,9 @@ work, credited by area rather than by title.
 - **Origami74** — FIPS, `tollgate-rs`, `tollgate-suite-wrt` and `tollgate-fleet`.
 - **Ritik (Rits1272)** — the MPTCP bonding server and per-operator mint orchestration.
 - **freaky (fr34aky)** — FIPS exit nodes and mobile-gateway enforcement.
+- **[jmcorgan](https://github.com/jmcorgan)** — built and maintains
+  [FIPS](https://github.com/jmcorgan/fips), the mesh networking stack several of these notes depend
+  on.
 - **M0** — the website and UX design.
 - **Whisperhash** — the range tests in Madeira.
 - **[imaginator](https://github.com/imaginator)** — helped me get started with OpenWrt.
