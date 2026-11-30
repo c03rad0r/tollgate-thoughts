@@ -123,4 +123,4 @@ Issues and questions: open one in the repo, or message the TollGate team on Nost
 
 ---
 
-[← Back to Thoughts](./index.md) · [Next: What we still don't know →](./unknowns.md)
+[← Back to Thoughts](./index.md) · [Next: Asymmetric vanity npubs →](./asymmetric-vanity-npubs.md)

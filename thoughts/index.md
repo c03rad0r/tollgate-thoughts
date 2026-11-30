@@ -17,7 +17,7 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Fourteen notes, six themes. **Access and payment** covers how a gate sells: a mint on the router,
+Sixteen notes, seven themes. **Access and payment** covers how a gate sells: a mint on the router,
 bonding several uplinks, getting the software into the OpenWrt feed, and where else a gate can run.
 **Transport** covers where
 the link goes: FIPS identities instead of allocated addresses, research into metering the transport
@@ -29,7 +29,9 @@ a fleet costs, and what that buys compared with fibre or Starlink. **Hardware** 
 an ESP32 gate and the bitaxe miner that already runs one. **Bitcoin** is the synergy that makes the
 economics work: nonces are tiny and valuable, so a link does not have to be fast to be worth paying
 for. **Build and test** is the machinery underneath all of it: four test venues, a bench with serial
-consoles, and a two-minute cycle that runs before a person looks at anything.
+consoles, and a two-minute cycle that runs before a person looks at anything. **Identity and trust**
+covers two adjacent ideas: a vanity npub that resists impersonation, and a ring signature that proves
+membership without naming the member.
 
 A [companion set of notes](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/) covers the same
 question when the seller is a phone, a microcontroller or a laptop.
@@ -173,6 +175,22 @@ and the physical bench. A full reinstall cycle is two minutes ten seconds, and n
 
 *Code: [`physical-router-test-automation`](https://github.com/OpenTollGate/physical-router-test-automation) ·
 [`merchant-routing-engine`](https://gitworkshop.dev/npub1nng5mxkdh2mu593twukfr7j3fk5wxfy0v8ujf0e5g8nwwtzlphhqksqpew/relay.ngit.dev/merchant-routing-engine)*
+
+## Identity and trust
+
+### [Asymmetric vanity npubs](./asymmetric-vanity-npubs.md)
+
+A human-readable npub that is also hard to impersonate, without a NIP-05 server. The name is ground;
+the anti-phishing fingerprint is discovered in the low-entropy outliers.
+
+*Code: [`asymmetric-vanity-npubs`](https://gitworkshop.dev/npub1gadt74erhr6fsmznqkclx0yqwkzqgsm4d898fur0uu25vs4ujnes5z43t0/relay.ngit.dev/asymmetric-vanity-npubs)*
+
+### [Trusted without being identified](./ring-signature-trust.md)
+
+A counterparty can prove it belongs to your trusted set without telling you which member it is. Ring
+signatures on Nostr keys, with a key image to stop replay.
+
+*Code: [`bitblik-trust-proof`](https://gitworkshop.dev/npub1nng5mxkdh2mu593twukfr7j3fk5wxfy0v8ujf0e5g8nwwtzlphhqksqpew/relay.ngit.dev/bitblik-trust-proof)*
 
 ## Open questions
 
