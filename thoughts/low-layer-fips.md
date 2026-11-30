@@ -47,6 +47,12 @@ makes sending traffic to a node cost something. This is not a claim that one nod
 denial-of-service traffic. It is a claim that the transport owner can be compensated for carrying it,
 rather than absorbing the cost silently.
 
+Price is not the flood control. A prepaid balance bounds how much a peer can send, but a flood is a rate,
+and a balance can be spent in seconds while the link is already saturated. The cap has to be a token
+bucket or a connection limit. The price decides what admitted traffic costs and how large a bucket the
+peer has paid for; it does not decide which packets to drop at line rate. At L0 there is no one to bill,
+because the source address is spoofable.
+
 ## Status
 
 **Research prototype.** The design and host evidence exist. Production integration, exact frame
@@ -61,6 +67,10 @@ The seams are measured on a host. They are not production:
 - exact frame classes and what is billable
 - durability on constrained hardware
 - radio timing, which a host prototype cannot test
+- whether L1 admission is **pay-before-connect** (a P2PK token bound to the npub, presented at admission
+  or after an out-of-band checkout) or **pay-after-connect** (link admitted, all chargeable transit
+  blocked, only the payment lane open); the first is cleaner for bearer instruments, the second is only
+  needed for interactive checkout
 
 **Companion notes.** [*Is fips-exit-pay already a TollGate implementation?*](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/pay-vs-spec.html)
 compares the two layer by layer against TIP-01 and TIP-02.
