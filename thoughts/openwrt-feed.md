@@ -66,4 +66,4 @@ Issues and questions: open one in the repo, or message the TollGate team on Nost
 
 ---
 
-[← Back to Thoughts](./index.md)
+[← Back to Thoughts](./index.md) · [Next: Where a gate can run →](./where-a-gate-can-run.md)

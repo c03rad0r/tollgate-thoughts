@@ -17,8 +17,9 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Thirteen notes, six themes. **Access and payment** covers how a gate sells: a mint on the router,
-bonding several uplinks, and getting the software into the OpenWrt feed. **Transport** covers where
+Fourteen notes, six themes. **Access and payment** covers how a gate sells: a mint on the router,
+bonding several uplinks, getting the software into the OpenWrt feed, and where else a gate can run.
+**Transport** covers where
 the link goes: FIPS identities instead of allocated addresses, research into metering the transport
 itself, and
 radios that reach further than Wi-Fi.
@@ -72,6 +73,14 @@ zoo.
 
 *Code: [`FreedomTechFeed/packages`](https://github.com/FreedomTechFeed/packages) ·
 [`tollgate-os`](https://github.com/OpenTollGate/tollgate-os)*
+
+### [Where a gate can run](./where-a-gate-can-run.md)
+
+OpenWrt first, ordinary Linux next, and what OPNsense and pfSense would actually take. A platform is
+supported when it passes the conformance suite, not when the binary compiles.
+
+*Code: [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) ·
+[`physical-router-test-automation`](https://github.com/OpenTollGate/physical-router-test-automation)*
 
 ## Transport
 
