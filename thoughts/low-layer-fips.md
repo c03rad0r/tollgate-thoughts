@@ -38,7 +38,7 @@ path can be tested without pretending the whole mesh is solved.
 
 ## Why it matters to TollGate and Bitcoin
 
-If TollGate only charges for gateway access, a transport operator cannot recover the cost of
+If TollGate only charges for a gateway session, a transport operator cannot recover the cost of
 carrying traffic that never reaches a gateway it controls. A low-layer gate changes that: a
 bent-pipe radio, a balloon link or a community backhaul can charge for bytes that pass through it.
 
