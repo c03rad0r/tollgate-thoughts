@@ -33,6 +33,12 @@ Cashu/P2PK receiver with a durable replay journal, and a live three-node FIPS-lo
 suite has recorded **194 passed + 14 subtests**. The work is a host prototype: it is not production,
 it has not flown, and it is not merged upstream.
 
+The payment is prepaid, not atomic. A small Cashu token buys a small amount of transit; the gate
+verifies it without a mint round-trip, records the spent proofs so it cannot be replayed, and credits the
+session. Forwarding pauses when the balance is exhausted. The amounts are small and frequent on purpose:
+the customer risks one increment, not the whole bill. Cross-mint swaps are a treasury path, deliberately
+outside admission.
+
 The important result is not a throughput number. It is that the seams are measurable and that a paid
 path can be tested without pretending the whole mesh is solved.
 
