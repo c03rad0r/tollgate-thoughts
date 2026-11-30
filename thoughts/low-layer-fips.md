@@ -62,6 +62,9 @@ The seams are measured on a host. They are not production:
 - durability on constrained hardware
 - radio timing, which a host prototype cannot test
 
+**Companion notes.** [*Is fips-exit-pay already a TollGate implementation?*](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/pay-vs-spec.html)
+compares the two layer by layer against TIP-01 and TIP-02.
+
 ## Get involved
 
 - [`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration) —

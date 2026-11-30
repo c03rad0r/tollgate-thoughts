@@ -31,6 +31,9 @@ economics work: nonces are tiny and valuable, so a link does not have to be fast
 for. **Build and test** is the machinery underneath all of it: four test venues, a bench with serial
 consoles, and a two-minute cycle that runs before a person looks at anything.
 
+A [companion set of notes](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/) covers the same
+question when the seller is a phone, a microcontroller or a laptop.
+
 Each note ends with what is still open and which repository to look at. If one of them sounds like
 your kind of problem, that is the point of publishing them.
 
@@ -181,6 +184,20 @@ can be closed without flying anything.
 
 *Code: [`balloon-fresh`](https://github.com/felixfelix-bot/balloon-fresh) ·
 [`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration)*
+
+## Companion notes
+
+### [Paid exits: phones, routers and microcontrollers](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/)
+
+A companion set of seven notes on the same question from the other end: what happens when the seller
+is not a router running OpenWrt, but a phone, a microcontroller or a laptop. The short version is that
+**paying needs nothing installed, and routing does** — which is why a phone can take payment but cannot
+host a captive portal, why an ESP32 can be a complete gate but never a FIPS peer, and why the
+interoperability claims in these notes depend on which letters a pairing can actually speak.
+
+Start with [*Interoperability: who can sell to whom*](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/interoperability.html)
+for the pairing matrix, or [*What still needs to be built*](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/checklist.html)
+for the status register.
 
 ## How we work
 

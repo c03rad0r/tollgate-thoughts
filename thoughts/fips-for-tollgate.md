@@ -66,6 +66,10 @@ The FIPS-local service and the lab work are real. Beyond that:
 - chained gates without NAT
 - upstream conversations, without assuming they land
 
+**Companion notes.** The paid-exit experiments — phones, ESP32s and keyless clients — are written up in
+[*Paid exits*](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/), especially
+[interoperability](https://felixfelix-bot.github.io/fips-paid-exit-thoughts/interoperability.html).
+
 ## Get involved
 
 - [`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration) —
