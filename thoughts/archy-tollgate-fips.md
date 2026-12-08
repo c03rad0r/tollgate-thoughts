@@ -61,6 +61,7 @@ These are drafts stacked on the units above, with the parent commit as the propo
 - **A2 installer deploy/job/wait** — the installer deploy engine plus bounded job polling. Stacked on A2a. `6580926a…`
 - **A2 post-install provisioning** — deploy, wait, reconnect, apply Archy's SSID/mint/pricing/payout/portal config, and persist the final address. Stacked on the deploy unit. `50fafd2d…`
 - **A4 Wi-Fi test UI** — a Test & continue step that uses the installer's reversible Wi-Fi probe before applying WAN. Stacked on the A4 backend. `3df43b28…`
+- **A3d post-flash recovery UI** — installer scan (Find after flash), a missing-root-password explanation, and Set & connect. Stacked on A2a. `5f6beed7…`
 - **A6a version/health UI** — show the installed and pinned TollGate version, package manager, and update state in the existing status card. Stacked on A1. `652fb266…`
 
 The **A6 scope split** is posted on the A6 issue: gateway/health, mints, pricing, wallet/drain. The module release gap is tracked as `OpenTollGate/tollgate-module-basic-go#1290`.
