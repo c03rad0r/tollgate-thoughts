@@ -17,13 +17,14 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Eighteen notes, seven themes. **Access and payment** covers how a gate sells: a mint on the router,
+Nineteen notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
 bonding several uplinks, public ingress with port leases, getting the software into the OpenWrt feed,
 and where else a gate can run.
 **Transport** covers where
 the link goes: FIPS identities instead of allocated addresses, research into metering the transport
 itself, and
-radios that reach further than Wi-Fi.
+radios that reach further than Wi-Fi. **Archy** covers the node implementation: the gateway, the
+installer, the FIPS pin, and how the work is being surfaced upstream.
 
 **Balloons** is the strangest branch and the most worked-out: pico balloons as a paid bent pipe, what
 a fleet costs, and what that buys compared with fibre or Starlink. **Hardware** covers the cheap end,
@@ -51,6 +52,7 @@ your kind of problem, that is the point of publishing them.
 | Tests and CI | [`physical-router-test-automation`](https://github.com/OpenTollGate/physical-router-test-automation) | QEMU bench, signet faucet, soak tests |
 | Specs and docs | [`tollgate`](https://github.com/OpenTollGate/tollgate) | the TIP, HTTP, NOSTR and WIFI specs |
 | Networking and ingress | [Always-working ingress](./always-working-ingress.md) | `tollgate-ingress`, `tg-mptcp-server` |
+| Archy / node | [Landing Archy's TollGate and FIPS work](./archy-tollgate-fips.md) | `archy-fork`, `tollgate-installer`, `tollgate-module-basic-go` |
 | Bitcoin and mining | [Amperstrand](https://github.com/Amperstrand), [`bitaxe`](https://github.com/skot/bitaxe) | nonces, ehash, templates |
 
 ## Access and payment
@@ -123,6 +125,17 @@ the balloon is the part that has not flown.
 
 *Code: [`balloon-fresh`](https://github.com/felixfelix-bot/balloon-fresh) ·
 [`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration)*
+
+## Archy
+
+### [Landing Archy's TollGate and FIPS work](./archy-tollgate-fips.md)
+
+Five reviewable ngit proposals, four scope questions, and an honest evidence trail for the TollGate
+gateway, the FIPS pin, paid-bridge derivation and LoRa deferral.
+
+*Code: [`archy-fork`](https://github.com/c03rad0r/archy-fork) ·
+[`tollgate-installer`](https://github.com/OpenTollGate/tollgate-installer) ·
+[`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go)*
 
 ## Balloons
 
