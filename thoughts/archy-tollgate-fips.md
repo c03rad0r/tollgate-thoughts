@@ -1,11 +1,11 @@
 ---
-title: "Landing Archy's TollGate and FIPS work: five reviewable units, four scope questions, and an honest evidence trail"
-description: "How a 14,000-line integration branch became five draft ngit proposals and four scope questions, with the tested and untested parts kept separate."
+title: "Landing Archy's TollGate and FIPS work: six reviewable units, four scope questions, and an honest evidence trail"
+description: "How a 14,000-line integration branch became six draft ngit proposals and four scope questions, with the tested and untested parts kept separate."
 status: "external prototype / surfacing"
 date: 2026-12-08
 ---
 
-# Landing Archy's TollGate and FIPS work: five reviewable units, four scope questions, and an honest evidence trail
+# Landing Archy's TollGate and FIPS work: six reviewable units, four scope questions, and an honest evidence trail
 
 *2026-12-08 — notes for the [Archy](https://github.com/felixfelix-bot/archy-fork) maintainers and anyone reviewing the TollGate/FIPS integration work.*
 
@@ -39,15 +39,16 @@ Rebasing the monolith would have produced one unreviewable PR and hidden the rea
 
 One practical detail: ngit records a `branch-name` tag from the branch checked out when you push. The first attempt pushed all five branches from the main worktree, so all five proposals claimed `feat/one-provisioning-engine` and GitWorkshop could not list them separately. Re-pushing each branch from its own worktree fixed the metadata. The raw `kind:1618` events now carry unique branch names.
 
-## The five surfaced units
+## The six surfaced units
 
 - **TollGate v0.6.0 verified install** — pin, target-qualified assets, SHA256SUMS, version-aware install, readback, post-install proof. 76 `archipelago-openwrt` tests pass. [Draft](https://gitworkshop.dev/nevent1qqsz508lfkan7u836nalx56mpt3g5y6xefxu994ysxldttn65hmaq4spz3mhxue69uhhyetvv9ujumn8d96zuer9wcq35amnwvaz7tm5dpjkvmmjv4ehgtnwdaehgu339e3k7mgzyraz8c8ycar098zakta73threxhpy8fgx3xwpqqcay6vdg4kzwxjkc99r29)
 - **FIPS daemon v0.5.3 pin and schema migration** — `node.lookup.*`/`node.rendezvous.*`, contract fixtures, updater cap. [Draft](https://gitworkshop.dev/nevent1qqswmqksgg8mmfkpaned6h4ma5dc4daqecwkj5hqnwt2y5sjcwre65gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcq35amnwvaz7tm5dpjkvmmjv4ehgtnwdaehgu339e3k7mgzyraz8c8ycar098zakta73threxhpy8fgx3xwpqqcay6vdg4kzwxjk9y7x6e)
 - **FIPS single supervisor** — mask the packaged unit so `archipelago-fips.service` is the only supervisor. [Draft](https://gitworkshop.dev/nevent1qqstnyrncfmrfww8zpzutrpg6ahvfzxkw7gsx8f79n7vput9y8y8adgpz3mhxue69uhhyetvv9ujumn8d96zuer9wcq35amnwvaz7tm5dpjkvmmjv4ehgtnwdaehgu339e3k7mgzyraz8c8ycar098zakta73threxhpy8fgx3xwpqqcay6vdg4kzwxjkrez4na)
 - **Paid-bridge derivation** — resolve the bridge that actually carries the paid AP (`br-lan` on the tested GL-MT3000) instead of hardcoding `br-tollgate`; refuse to rewrite when nothing resolves. [Draft](https://gitworkshop.dev/nevent1qqs2tvg02nruta78fpegx6ztt0hgpe9sgsk05cka6g483z45nfx3y6gpz3mhxue69uhhyetvv9ujumn8d96zuer9wcq35amnwvaz7tm5dpjkvmmjv4ehgtnwdaehgu339e3k7mgzyraz8c8ycar098zakta73threxhpy8fgx3xwpqqcay6vdg4kzwxjkqd54ed)
 - **LoRa deferral** — a shared `routerWorkInProgress` flag so a detected radio cannot hijack a router flash/provision with a modal or route change. [Draft](https://gitworkshop.dev/nevent1qqsrg59tdyc6nd6trapnvk3zdw7tcgmcyge6stxs7dd439vxd3naxxgpz3mhxue69uhhyetvv9ujumn8d96zuer9wc3v9wc9)
+- **Empty-password fallback** — an empty optional password means "use the saved router credential", not a blank SSH login; backend only, tests included. [Draft](https://gitworkshop.dev/nevent1qqsvdjjrwxvgxsk6n636nl5rqtg009lh82clwr8sgxcqdepq96uww5spz3mhxue69uhhyetvv9ujumn8d96zuer9wcq35amnwvaz7tm5dpjkvmmjv4ehgtnwdaehgu339e3k7mgzyraz8c8ycar098zakta73threxhpy8fgx3xwpqqcay6vdg4kzwxjkq2csvl)
 
-All five are drafts. They are visible so maintainers can pick, reject, split, or rework them — not because they are ready to merge.
+All six are drafts. They are visible so maintainers can pick, reject, split, or rework them — not because they are ready to merge.
 
 ## The four scope questions
 
