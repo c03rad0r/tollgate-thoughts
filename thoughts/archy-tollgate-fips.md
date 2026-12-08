@@ -51,6 +51,16 @@ One practical detail: ngit records a `branch-name` tag from the branch checked o
 
 Four are ready for review; three remain drafts. They are visible so maintainers can pick, reject, split, or rework them — not because they are ready to merge.
 
+### Stacked follow-ons
+
+These are drafts stacked on the units above, with the parent commit as the proposal base:
+
+- **A2 firewall enforcement** — patch the packaged nft fragments so the backend API and NoDogSplash enforcement name the paid bridge; 14 `archipelago-openwrt` tests pass. Stacked on A5. `d7bd8042…`
+- **A2 installer discovery RPCs** — status, identify, scan, and config through the local installer. Stacked on A3b/A3c. `eebd1be5…`
+- **A4 WAN/uplink backend** — radio selection, AP-radio scanning, and the installer Wi-Fi test; 7 `archipelago-openwrt` tests pass. Stacked on A2a. `a734b2c5…`
+
+The **A6 scope split** is posted on the A6 issue: gateway/health, mints, pricing, wallet/drain. The module release gap is tracked as `OpenTollGate/tollgate-module-basic-go#1290`.
+
 ## The four scope questions
 
 These are issues, not PRs, because each needs a decision before code:
