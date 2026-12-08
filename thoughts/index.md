@@ -130,8 +130,8 @@ the balloon is the part that has not flown.
 
 ### [Landing Archy's TollGate and FIPS work](./archy-tollgate-fips.md)
 
-Five reviewable ngit proposals, four scope questions, and an honest evidence trail for the TollGate
-gateway, the FIPS pin, paid-bridge derivation and LoRa deferral.
+Six reviewable ngit proposals, four scope questions, and an honest evidence trail for the TollGate
+gateway, the FIPS pin, paid-bridge derivation, LoRa deferral and the empty-password fallback.
 
 *Code: [`archy-fork`](https://github.com/c03rad0r/archy-fork) ·
 [`tollgate-installer`](https://github.com/OpenTollGate/tollgate-installer) ·
