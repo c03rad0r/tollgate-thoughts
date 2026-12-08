@@ -63,6 +63,9 @@ These are drafts stacked on the units above, with the parent commit as the propo
 - **A4 Wi-Fi test UI** — a Test & continue step that uses the installer's reversible Wi-Fi probe before applying WAN. Stacked on the A4 backend. `3df43b28…`
 - **A3d post-flash recovery UI** — installer scan (Find after flash), a missing-root-password explanation, and Set & connect. Stacked on A2a. `5f6beed7…`
 - **A6a version/health UI** — show the installed and pinned TollGate version, package manager, and update state in the existing status card. Stacked on A1. `652fb266…`
+- **A6c install pricing UI** — Price / Step / Min steps at install time, with validation that rejects zero price, step, or minimum. Six Vitest cases. `28a10fba…`
+- **A6b mint management** — an `accepted_mints` list through config, status, provisioning, plus a router-side probe and add/remove/test UI. Eight Rust and six Vitest cases. `7d46878d…`
+- **A2 clean-slate + install progress** — installer clean-slate info/flash/status, a wired-link guard, `prepare-flash-link`, and an in-memory install/apply progress map. Seven Rust cases. Stacked on the post-install unit. `6bd52f6c…`
 
 The **A6 scope split** is posted on the A6 issue: gateway/health, mints, pricing, wallet/drain. The module release gap is tracked as `OpenTollGate/tollgate-module-basic-go#1290`.
 
