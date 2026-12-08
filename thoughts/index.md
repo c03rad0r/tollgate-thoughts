@@ -17,8 +17,9 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Sixteen notes, seven themes. **Access and payment** covers how a gate sells: a mint on the router,
-bonding several uplinks, getting the software into the OpenWrt feed, and where else a gate can run.
+Eighteen notes, seven themes. **Access and payment** covers how a gate sells: a mint on the router,
+bonding several uplinks, public ingress with port leases, getting the software into the OpenWrt feed,
+and where else a gate can run.
 **Transport** covers where
 the link goes: FIPS identities instead of allocated addresses, research into metering the transport
 itself, and
@@ -49,6 +50,7 @@ your kind of problem, that is the point of publishing them.
 | Frontend | [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) | captive portal and admin skins |
 | Tests and CI | [`physical-router-test-automation`](https://github.com/OpenTollGate/physical-router-test-automation) | QEMU bench, signet faucet, soak tests |
 | Specs and docs | [`tollgate`](https://github.com/OpenTollGate/tollgate) | the TIP, HTTP, NOSTR and WIFI specs |
+| Networking and ingress | [Always-working ingress](./always-working-ingress.md) | `tollgate-ingress`, `tg-mptcp-server` |
 | Bitcoin and mining | [Amperstrand](https://github.com/Amperstrand), [`bitaxe`](https://github.com/skot/bitaxe) | nonces, ehash, templates |
 
 ## Access and payment
@@ -69,6 +71,15 @@ already runs in production here; the missing piece is turning the far end into a
 
 *Code: [`tg-mptcp-server`](https://github.com/Rits1272/tg-mptcp-server) ·
 [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go)*
+
+### [Always-working ingress](./always-working-ingress.md)
+
+Public ports leased to an authorized device, DNS as a locator rather than a transport, and ingress
+tunnels that ride the current egress fallback. Includes the cross-platform `node_bond` role for
+Ubuntu and OpenWrt.
+
+*Code: [`tollgate-ingress`](https://github.com/OpenTollGate/tollgate-ingress) ·
+[`tg-mptcp-server`](https://github.com/felixfelix-bot/tg-mptcp-server)*
 
 ### [Landing the OpenWrt feed](./openwrt-feed.md)
 
