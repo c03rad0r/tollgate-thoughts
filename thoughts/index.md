@@ -130,7 +130,7 @@ the balloon is the part that has not flown.
 
 ### [Landing Archy's TollGate and FIPS work](./archy-tollgate-fips.md)
 
-Seven primary ngit proposals (four ready for review), plus stacked A2/A4 follow-ons, four scope
+Seven primary ngit proposals (four ready for review), plus stacked A2/A4/A6 follow-ons, four scope
 questions, and an honest evidence trail for the TollGate gateway, the FIPS pin, paid-bridge
 derivation, LoRa deferral, the empty-password fallback, and the installer endpoints.
 
