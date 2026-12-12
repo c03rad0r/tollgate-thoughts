@@ -17,7 +17,7 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Nineteen notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
+Twenty notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
 bonding several uplinks, public ingress with port leases, getting the software into the OpenWrt feed,
 and where else a gate can run.
 **Transport** covers where
@@ -109,6 +109,15 @@ lets a phone be a gateway rather than only a client.
 
 *Code: [`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration) ·
 [`fips`](https://github.com/jmcorgan/fips)*
+
+### [FIPS on a 1 GB router: the memory problem](./fips-mt6000-oom.md)
+
+FIPS 0.5.3 grew to ~590 MB with three peers and was OOM-killed on a 1 GB
+GL-MT6000. The documented session table is ~7 MB, so this looks like retention,
+not limits. What we measured, what we changed, and what we still need upstream.
+
+*Code: [`fips`](https://github.com/jmcorgan/fips) ·
+[`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration)*
 
 ### [Low-layer TollGate under FIPS](./low-layer-fips.md)
 
