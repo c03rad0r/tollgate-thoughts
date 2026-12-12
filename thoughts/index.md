@@ -17,7 +17,7 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Twenty notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
+Twenty-one notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
 bonding several uplinks, public ingress with port leases, getting the software into the OpenWrt feed,
 and where else a gate can run.
 **Transport** covers where
@@ -73,6 +73,15 @@ already runs in production here; the missing piece is turning the far end into a
 
 *Code: [`tg-mptcp-server`](https://github.com/Rits1272/tg-mptcp-server) ·
 [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go)*
+
+### [Paid bond peers](./paid-bond-peers.md)
+
+The bond client can list peers, rehome on health or price, buy a per-session
+Cashu credential, and discover bonding adverts. What is built, what is tested,
+and what still needs a live settlement/transport adapter.
+
+*Code: [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) ·
+[`tg-mptcp-server`](https://github.com/felixfelix-bot/tg-mptcp-server)*
 
 ### [Always-working ingress](./always-working-ingress.md)
 
