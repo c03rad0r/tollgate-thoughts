@@ -75,7 +75,7 @@ The bonding server gets a small `:2121` service:
   wallet CLI);
 - install the generated credential through a **credential adapter**
   (`ss-manager`, a per-session config, or WireGuard);
-- return the allotment and the credential.
+- return the allotment, an optional per-session endpoint/method, and the credential.
 
 It owns the durable session journal: a pending row is written **before** the
 redeem, the token is stored only as a hash, a duplicate token is idempotent, and
@@ -88,7 +88,7 @@ owns the credential.
 ## What is tested
 
 - Client: legacy-to-peer migration, ranking/hysteresis/cooldown/cap,
-  failure-threshold failover, rollback, per-session credential use, payment
+  failure-threshold failover, rollback, per-session credential/endpoint use, payment
   success/renewal/recovery/ambiguous-2xx, mixed paid/static routing, bonding-tag
   parsing and fail-closed, registry merge/expiry/overlay, advert signature
   validation, polling, and a full two-peer paid-switch/rollback test.
