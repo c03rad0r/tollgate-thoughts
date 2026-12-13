@@ -17,7 +17,7 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Twenty-one notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
+Twenty-two notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
 bonding several uplinks, public ingress with port leases, getting the software into the OpenWrt feed,
 and where else a gate can run.
 **Transport** covers where
@@ -127,6 +127,14 @@ not limits. What we measured, what we changed, and what we still need upstream.
 
 *Code: [`fips`](https://github.com/jmcorgan/fips) ·
 [`low-layer-tollgate-exploration`](https://github.com/c03rad0r/low-layer-tollgate-exploration)*
+
+### [FIPS 0.5.3 memory report](./fips-memory-report.md)
+
+The compact, FIPS-only version for the maintainer: ~590 MB RSS with three peers
+on a 1 GB router, the session-table arithmetic, OOM traces, log signatures, and
+open questions.
+
+*Code: [`fips`](https://github.com/jmcorgan/fips)*
 
 ### [Low-layer TollGate under FIPS](./low-layer-fips.md)
 

@@ -11,6 +11,9 @@ date: 2026-12-12
 maintainers and for anyone running a full FIPS node on a small router. No
 upstream issue was opened; this is the evidence bundle for the maintainer.*
 
+*A compact, FIPS-only version of this report for the maintainer is
+[FIPS 0.5.3 memory report](./fips-memory-report.md).*
+
 ## What this is not
 
 This is **not** the cause of a recent internet outage on the same router.
