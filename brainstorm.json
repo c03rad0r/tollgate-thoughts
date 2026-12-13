@@ -1,0 +1,25 @@
+{
+  "site": "tollgate-thoughts",
+  "source_dir": "thoughts",
+  "canonical_base": "https://c03rad0r.github.io/tollgate-thoughts/",
+  "raw_base": "https://raw.githubusercontent.com/c03rad0r/tollgate-thoughts/main/",
+  "kind": 30023,
+  "default_tags": ["tollgate"],
+  "include_drafts": false,
+  "relays": [
+    "wss://relay.primal.net",
+    "wss://relay.snort.social",
+    "wss://nos.lol",
+    "wss://tags.brainstorm.world/relay"
+  ],
+  "search_relay": "wss://search.brainstorm.world/",
+  "house_observer": "be7bf5de068c1d842ed34a7c270507ec940f5ea51671cfd062a95e9d09420d0a",
+  "nsite": {
+    "identifier": "thoughts",
+    "title": "TollGate Thoughts",
+    "description": "Notes on TollGate: what we build, where each piece stands, and where to start.",
+    "source": "https://github.com/c03rad0r/tollgate-thoughts",
+    "url": "https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/",
+    "naddr": "naddr1qqy8g6r0w4nksarnqgs05glqunr5du5utke0h69wu0y6uysa9q6yecyqrr5nf34zkcfc62crqsqqpzfcrf9k6r"
+  }
+}
