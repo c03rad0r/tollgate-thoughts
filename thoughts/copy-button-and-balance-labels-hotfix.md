@@ -297,12 +297,12 @@ are enough to debug these issues.
 
 The copy/balance fixes and the Lightning invoice-error/mint-filtering fixes are
 implemented and verified in the lab on both the MT3000 and COVR-X1860. The
-portal and Playwright PRs are merged to `main`; the module integration PR is
-awaiting review (branch protection requires one approving review). They are not
-tagged yet: final manual confirmation on a GL-MT3000 comes first, and the same
-build will then be published as the next v0.6.1 package.
+portal, Playwright and module PRs are merged to `main` (portal #106, PRTA #391,
+module #1319); they are not tagged yet. Final manual confirmation on a
+GL-MT3000 comes first, and the same build will then be published as the next
+v0.6.1 package.
 
 Separate from these fixes, the router now also has a read-only **address plan**
-and collision-awareness feature in its own PRs (module + admin panel), so future
-setups can spot management/upstream subnet clashes (like the house gateway at
-`192.168.2.1`) before they cause trouble.
+and collision-awareness feature merged in its own PRs (module #1320 + portal
+#107), so future setups can spot management/upstream subnet clashes (like the
+house gateway at `192.168.2.1`) before they cause trouble.
