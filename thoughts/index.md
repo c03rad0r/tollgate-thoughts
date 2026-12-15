@@ -109,11 +109,11 @@ supported when it passes the conformance suite, not when the binary compiles.
 *Code: [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) ·
 [`physical-router-test-automation`](https://github.com/OpenTollGate/physical-router-test-automation)*
 
-### [Why the Copy button said Failed — and how we fixed it](./copy-button-and-balance-labels-hotfix.md)
+### [Why the Copy button said Failed — and the Lightning errors behind it](./copy-button-and-balance-labels-hotfix.md)
 
-A v0.6.0 captive-portal bug made Lightning invoice copying fail on every device and left raw
-translation keys on the balance page. What caused it, how the hotfix works, and how to verify it on a
-GL-MT3000.
+A v0.6.0 captive portal made Lightning invoice copying fail on every device, left raw translation
+keys on the balance page, kept failing mints in the offer, and hid invoice errors behind a generic
+message. What caused each bug, how the fixes work, and how to verify them on a GL-MT3000.
 
 *Code: [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) ·
 [`tollgate-captive-portal-site`](https://github.com/OpenTollGate/tollgate-captive-portal-site)*

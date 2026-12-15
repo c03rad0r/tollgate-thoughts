@@ -1,6 +1,6 @@
 ---
-title: "Why the TollGate Copy button said Failed — and how we fixed it"
-description: "A v0.6.0 captive-portal bug made Lightning invoice copying fail on every device and left raw translation keys on the balance page. What caused it, how the hotfix works, and how to verify it on a GL-MT3000."
+title: "Why the Copy button said Failed — and the Lightning errors behind it"
+description: "A v0.6.0 captive portal made Lightning invoice copying fail on every device, left raw keys on the balance page, kept failing mints in the offer, and hid invoice errors behind a generic message. What caused each bug, how the fixes work, and how to verify them on a GL-MT3000."
 status: "lab-validated / manual verification pending"
 date: 2026-12-15
 ---
@@ -100,18 +100,50 @@ All twelve missing keys were added to `public/locales/en.json`:
 - A locale coverage test scans the guest portal source for every literal translation key and fails if a key is missing from `en.json`. The previous locale test only checked that locale files agreed with each other, so missing keys in English passed silently.
 - The module packaging pin was updated to the fixed portal commit and the portal bundle was rebuilt (`index-CYqhiqp-.js`).
 
+## The other errors in the same report: invoice creation and mint filtering
+
+Two more failures appeared in the user's screenshots and were fixed in a separate follow-up branch so the copy/i18n hotfix stayed small:
+
+- **`#LN003 failed to create lightning invoice` / `POST /ln-invoice 400`**: a mint can answer the health probe (`GET /v1/keysets`) successfully yet fail the actual invoice request (`POST /v1/mint/quote/bolt11`). In v0.6.0 the mint therefore stayed advertised. The user picked the "first" mint, it failed, and the backend collapsed every failure into the same generic `400 {"error":"failed to create lightning invoice"}`. The portal turned that into `#LN003`.
+- **`429 Too Many Requests` with "holding as many unpaid invoices"**: this is the local quote table's backpressure working as designed. Each client may hold three active unpaid quotes, and quotes are evictable only after five minutes, so generating several invoices without paying can hit the cap. The protection is right; the message needed to say what was actually happening.
+
+### What changed
+
+- **Mint health now hears quote failures.** A failure from the mint's invoice endpoint is fed back into mint health:
+  - a mint that returns 400 or otherwise fails invoice creation is marked unreachable and removed from the advertisement;
+  - a mint that returns 429 to invoice creation stays reachable and registered (stored e-cash remains usable) but is removed from the customer-facing mint list until a quote succeeds again.
+- **Structured invoice refusals.** The backend now returns distinct, sanitized codes instead of one generic 400:
+  - `502` + `mint-invoice-failed` when the mint cannot create an invoice;
+  - `429` + `mint-rate-limited` when the mint rate-limits quote creation;
+  - `429` + `quote-table-full` with a clearer message: "Too many unpaid invoices are already waiting. Pay an existing invoice or retry in a few minutes."
+  The full error detail still goes to the server log, never to the browser.
+- **The portal maps those codes to actionable UI.** `mint-invoice-failed` becomes `#LN005 Mint could not create invoice`, `mint-rate-limited` becomes `#LN006 Mint is rate limiting requests`, and `quote-table-full` becomes `#LN007 Too many unpaid invoices`. Non-JSON error bodies no longer throw a parse error; they fall back safely to the generic message. The generic `#LN003` remains only for unclassified failures.
+
+### Tests
+
+- Go unit tests pin that a 400 quote failure marks the mint unreachable and removes it from the advertisement, a 429 quote failure demotes it while keeping it reachable, and a successful quote re-admits it.
+- Go handler tests pin the structured status, code and `retry_after` values and verify no internal error detail leaks into the response.
+- Portal unit tests pin the mapping from each backend code to its UI label/message and the non-JSON fallback.
+
 ## Lab A/B verification
 
-Before handing the build over for manual testing, we ran the same browser check on two lab TollGate routers served over plain HTTP:
+Before handing the build over for manual testing, we ran browser checks on two lab TollGate routers served over plain HTTP: a GL-MT3000 (OpenWrt 25.12.6) and a D-Link COVR-X1860 (OpenWrt 25.12.5). For the invoice-error work the routers were pointed at four controlled Cashu mint stubs: one healthy, one failing invoice creation with 400, one rate-limiting with 429, and one recovery mint.
 
-| Router | Before (v0.6.0 portal) | After (hotfix portal) |
+| Check | Before (v0.6.0) | After (fixes) |
 | --- | --- | --- |
-| GL-MT3000, OpenWrt 25.12.6 | Copy → `Failed!` + `writeText` TypeError; raw balance keys | Copy → `Copied!` with the invoice text; readable balance page |
-| D-Link COVR-X1860, OpenWrt 25.12.5 | Same failure | Same pass |
+| Copy button over plain HTTP | `Failed!` + `writeText` TypeError | `Copied!` with the invoice text |
+| Balance page | raw `balance_*` keys | readable labels and active-session wording |
+| Failing mint (400) offered? | yes, stays advertised | removed from the offer after its failed quote |
+| Failing mint error UI | generic `#LN003` | `#LN005` with "Mint could not create invoice" and guidance |
+| Rate-limited mint (429) | generic error, mint stays offered | `#LN006` with rate-limit guidance; mint demoted from the offer |
+| Healthy mint | works | still works; invoice, QR and Copy all pass |
+| Fourth unpaid invoice | generic/holding message | `#LN007` "Too many unpaid invoices" explaining the unpaid-invoice cap |
 
-Both routers now serve the hotfix portal bundle in the lab. No release tags were created yet; the fix is waiting for manual confirmation before being tagged and published.
+The Playwright suite lives in `physical-router-test-automation/tests/browser/tollgate-lightning-errors.spec.mjs` with its config and the controlled mint stub in `scripts/bench/lightning_mint_stub.py`. On the old v0.6.0 build the suite fails on the first invoice-error expectation (`#LN003` instead of `#LN005`); on the fixed build all five tests pass on both lab routers. Playwright video is recorded for every run.
 
-## How to test the fix manually on a GL-MT3000
+Both lab routers now serve the fixed portal and backend in the lab. No release tags were created yet; the fixes are waiting for final manual confirmation before being tagged and published.
+
+## How to test the fixes manually on a GL-MT3000
 
 You need:
 
@@ -157,7 +189,26 @@ Optional developer check: open the browser's developer console before clicking C
    - the buttons read **Refresh balance** and **Back to portal**;
    - no `balance_*`, `refresh_balance`, or `return_to_portal` text appears anywhere.
 
-### 4. If something does not work
+### 4. Check mint filtering and invoice error messages
+
+On a normal deployment, wait until a mint is failing or rate-limiting its invoice endpoint. On the lab rig, the controlled stub exposes `fail400` and `fail429` mint options alongside `healthy`.
+
+1. Open the portal, switch to **Lightning**, and select the failing mint.
+2. Press the purchase button to request an invoice.
+3. Expected result on the fixed build:
+   - a failing mint shows **`#LN005 Mint could not create invoice`** with a message telling you to choose another mint or try again later — not generic `#LN003`;
+   - a rate-limited mint shows **`#LN006 Mint is rate limiting requests`** with similar guidance;
+   - reload the portal. The failing/rate-limited mint is no longer listed in **Select access option**, while the healthy mint(s) are still offered.
+4. Select a healthy mint and generate an invoice. The QR code appears, and the invoice can be copied and paid normally.
+
+### 5. Check quote-table backpressure
+
+1. On a healthy mint, generate an invoice and cancel it without paying. Repeat until you have three unpaid invoices for the same device.
+2. Wait about ten seconds for the quote-creation rate limit to replenish a token, then request another invoice.
+3. Expected result on the fixed build: the portal shows **`#LN007 Too many unpaid invoices`** with the message that unpaid invoices are already waiting and to pay an existing one or retry in a few minutes.
+4. This is intentional protection: paying an invoice, waiting for the local quote eviction window (about five minutes), or allowing the old quotes to expire lets new invoices be created again.
+
+### 6. If something does not work
 
 Note the following and send it along:
 
@@ -165,8 +216,9 @@ Note the following and send it along:
 - browser and operating system (for example, iPhone Safari or Android Chrome);
 - whether you were on the guest WiFi and opened the portal on the router's HTTP address;
 - any developer-console message from the Copy button click;
-- a screenshot of the button state and the balance page.
+- the exact error code and message shown in the portal (for example `#LN005` or `#LN007`);
+- a screenshot of the button/error state and the balance page.
 
 ## Status
 
-The fix is implemented and verified in the lab on the MT3000 and COVR-X1860. It is on the `hotfix/0.6.1` / `hotfix/0.6.1-clipboard-locales` branches, awaiting final manual confirmation before it is tagged and published as the next v0.6.1 package. Once that manual check passes, the same build should make invoice copying and the balance page behave correctly on every MT3000 running v0.6.1.
+The copy/balance fixes and the Lightning invoice-error/mint-filtering fixes are implemented and verified in the lab on both the MT3000 and COVR-X1860. They live on separate hotfix/fix branches (`hotfix/0.6.1`, `hotfix/0.6.1-clipboard-locales`, `fix/0.6.1-lightning-errors`) and are awaiting final manual confirmation before being tagged and published as the next v0.6.1 package. Once that manual check passes, the same build should make invoice copying, the balance page, mint filtering and invoice-error messages behave correctly on every MT3000 running v0.6.1.
