@@ -98,7 +98,7 @@ All twelve missing keys were added to `public/locales/en.json`:
 - Unit tests for the clipboard helper cover insecure HTTP (no `navigator.clipboard`), secure context success, and fallback after a rejected async write.
 - A Playwright test serves the portal from a non-loopback HTTP origin, checks that `window.isSecureContext` is false and that the Copy button produces `Copied!` with the actual invoice value instead of `Failed!`.
 - A locale coverage test scans the guest portal source for every literal translation key and fails if a key is missing from `en.json`. The previous locale test only checked that locale files agreed with each other, so missing keys in English passed silently.
-- The module packaging pin was updated to the fixed portal commit and the portal bundle was rebuilt (`index-CYqhiqp-.js`).
+- The module packaging pin was updated to the fixed portal commit and the portal bundle was rebuilt.
 
 ## The other errors in the same report: invoice creation and mint filtering
 
@@ -208,17 +208,101 @@ On a normal deployment, wait until a mint is failing or rate-limiting its invoic
 3. Expected result on the fixed build: the portal shows **`#LN007 Too many unpaid invoices`** with the message that unpaid invoices are already waiting and to pay an existing one or retry in a few minutes.
 4. This is intentional protection: paying an invoice, waiting for the local quote eviction window (about five minutes), or allowing the old quotes to expire lets new invoices be created again.
 
-### 6. If something does not work
+### 6. Send feedback and debugging output
 
-Note the following and send it along:
+If something does not work, or you want to confirm a check, send the
+following back. Enough detail to reproduce the issue is more useful than a
+polite "still broken".
 
-- router model and package version (`apk list -I | grep tollgate` over SSH);
+**From your phone/browser**
+
+- router model and installed TollGate package version;
 - browser and operating system (for example, iPhone Safari or Android Chrome);
-- whether you were on the guest WiFi and opened the portal on the router's HTTP address;
-- any developer-console message from the Copy button click;
-- the exact error code and message shown in the portal (for example `#LN005` or `#LN007`);
-- a screenshot of the button/error state and the balance page.
+- whether you were on the guest WiFi and opened the portal on the router's
+  plain-HTTP address (not `localhost`);
+- which mint you selected (`healthy`, `fail400`, `fail429`, or a named mint
+  from the list);
+- the exact error code and message shown in the portal (for example
+  `#LN005 Mint could not create invoice` or `#LN007 Too many unpaid invoices`);
+- whether reloading the page removed the failing mint from **Select access
+  option**;
+- whether **Copy** changed to `Copied!` and whether pasting into a text editor
+  or Lightning wallet gave the full `lnbc...` invoice;
+- a screenshot of the error state and the balance page.
+
+On a laptop browser you can also open DevTools before repeating the failed
+invoice request:
+
+- **Network** tab → the `POST /ln-invoice` request → HTTP status and response
+  JSON body (`status`, `error`, `code`, `retry_after`);
+- **Console** tab → any error after clicking **Copy**.
+
+**From the router over SSH** (safe copy-paste block; `uci`/`ip` reads and logs
+only — nothing here changes your configuration or exposes wallet secrets):
+
+```sh
+# 1. Software/model
+apk list -I | grep -i tollgate
+cat /etc/openwrt_release
+cat /tmp/sysinfo/model 2>/dev/null || cat /tmp/sysinfo/board_name
+tollgate --version 2>/dev/null || tollgate version 2>/dev/null
+
+# 2. Current offer: kind 10021 = healthy full mode; 21023 = degraded notice.
+#    The mints listed here are the ones customers can select.
+curl -s http://127.0.0.1:2121/ | jq '{kind, content, mints: [.tags[] | select(.[0]=="price_per_step") | .[4]]}'
+
+# 3. Configured mints
+cat /etc/tollgate/config.json | jq '.accepted_mints[].url'
+
+# 4. Recent backend logs around mint/invoice/quote errors
+logread | grep -Ei 'tollgate-wrt|mint probe|RecordQuoteFailure|lightning invoice|ln-invoice|quote|merchant' | tail -n 250
+
+# 5. Service and uplink state
+ps w | grep -E 'tollgate-wrt|nodogsplash|uhttpd|dnsmasq' | grep -v grep
+ip route
+iw dev 2>/dev/null | grep -E 'Interface|type|ssid'
+```
+
+If you are comfortable on the router shell, one targeted probe of the selected
+mint is also useful (replace `<selected-mint-url>` with the URL printed by
+command 3):
+
+```sh
+curl -sS -i -X POST http://127.0.0.1:2121/ln-invoice \
+  -H 'Content-Type: application/json' \
+  -d '{"amount":1,"mint_url":"<selected-mint-url>"}'
+```
+
+**Privacy:** do not share your wallet seed, `wallet_seed.bin`,
+`identities.json`, private keys, or the full wallet database. Config mint URLs,
+sanitized logs, screenshots, and the browser's `/ln-invoice` network response
+are enough to debug these issues.
+
+### 7. What changed in v0.6.1 (summary)
+
+- Copy button works over plain HTTP (`execCommand` fallback with synchronous
+  user-gesture handling; success/error classes and double-click fixed).
+- Balance page translation keys are complete in all locales, with
+  **Remaining active balance** / **Your session is active.** wording.
+- Structured Lightning invoice errors in the backend and portal:
+  `#LN005 Mint could not create invoice`, `#LN006 Mint is rate limiting
+  requests`, `#LN007 Too many unpaid invoices`, plus `#LN008`/`#LN009` for
+  local busy/rate-limit cases; generic `#LN003` remains only for unclassified
+  failures.
+- Mints that fail invoice creation are removed/demoted from the customer mint
+  offer until they recover; local quote-table protection keeps its cap but
+  explains unpaid invoices clearly.
 
 ## Status
 
-The copy/balance fixes and the Lightning invoice-error/mint-filtering fixes are implemented and verified in the lab on both the MT3000 and COVR-X1860. They live on separate hotfix/fix branches (`hotfix/0.6.1`, `hotfix/0.6.1-clipboard-locales`, `fix/0.6.1-lightning-errors`) and are awaiting final manual confirmation before being tagged and published as the next v0.6.1 package. Once that manual check passes, the same build should make invoice copying, the balance page, mint filtering and invoice-error messages behave correctly on every MT3000 running v0.6.1.
+The copy/balance fixes and the Lightning invoice-error/mint-filtering fixes are
+implemented and verified in the lab on both the MT3000 and COVR-X1860. The
+portal and Playwright PRs are merged to `main`; the module integration PR is
+awaiting review (branch protection requires one approving review). They are not
+tagged yet: final manual confirmation on a GL-MT3000 comes first, and the same
+build will then be published as the next v0.6.1 package.
+
+Separate from these fixes, the router now also has a read-only **address plan**
+and collision-awareness feature in its own PRs (module + admin panel), so future
+setups can spot management/upstream subnet clashes (like the house gateway at
+`192.168.2.1`) before they cause trouble.
