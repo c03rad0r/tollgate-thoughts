@@ -17,7 +17,7 @@ possible, and the honest state of each piece.
 
 ## The short version
 
-Twenty-two notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
+Twenty-three notes, eight themes. **Access and payment** covers how a gate sells: a mint on the router,
 bonding several uplinks, public ingress with port leases, getting the software into the OpenWrt feed,
 and where else a gate can run.
 **Transport** covers where
@@ -108,6 +108,15 @@ supported when it passes the conformance suite, not when the binary compiles.
 
 *Code: [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) ·
 [`physical-router-test-automation`](https://github.com/OpenTollGate/physical-router-test-automation)*
+
+### [Why the Copy button said Failed — and how we fixed it](./copy-button-and-balance-labels-hotfix.md)
+
+A v0.6.0 captive-portal bug made Lightning invoice copying fail on every device and left raw
+translation keys on the balance page. What caused it, how the hotfix works, and how to verify it on a
+GL-MT3000.
+
+*Code: [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go) ·
+[`tollgate-captive-portal-site`](https://github.com/OpenTollGate/tollgate-captive-portal-site)*
 
 ## Transport
 
