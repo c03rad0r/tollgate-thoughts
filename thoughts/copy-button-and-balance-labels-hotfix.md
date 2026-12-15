@@ -143,6 +143,38 @@ The Playwright suite lives in `physical-router-test-automation/tests/browser/tol
 
 Both lab routers now serve the fixed portal and backend in the lab. No release tags were created yet; the fixes are waiting for final manual confirmation before being tagged and published.
 
+## Real-mint validation (the six mints from the report)
+
+The deterministic lab tests use controlled stubs, so we also tested against
+Yakiv's exact six default mints on a GL-MT3000 (via the router's normal WiFi
+uplink): `mint.coinos.io`, `mint.minibits.cash/Bitcoin`,
+`mint.macadamia.cash`, `mint.westernbtc.com`, `kashu.me`, and
+`mint.cubabitcoin.org`.
+
+Results from a clean quote state per mint:
+
+| Mint | Result |
+| --- | --- |
+| `mint.coinos.io` | Quote request returns HTTP 400 ("This mint is closing. Deposits and Lightning withdrawals are off..."). UI now shows **`#LN005 Mint could not create invoice`** and removes coinos from the offer after reload. |
+| `mint.minibits.cash/Bitcoin` | Invoice generated; Copy shows `Copied!` with full `lnbc...` value. |
+| `mint.macadamia.cash` | Invoice generated; Copy shows `Copied!`. |
+| `mint.westernbtc.com` | Invoice generated; Copy shows `Copied!`. |
+| `kashu.me` | Invoice generated; Copy shows `Copied!`. |
+| `mint.cubabitcoin.org` | Invoice generated; Copy shows `Copied!`. |
+| Fourth unpaid invoice on a working mint | **`#LN007 Too many unpaid invoices`**. |
+
+This also explains the earlier 429 screenshots for `kashu.me` and
+`mint.cubabitcoin.org`: from clean state both create invoices normally; the
+HTTP 429 was the local quote-table cap after three unpaid quotes, which used to
+be shown as `#LN003` and is now `#LN007`. Coinos genuinely fails its quote
+request (keysets still answer 200), and the fixed backend now surfaces it as
+`#LN005` and filters it instead of leaving it in the mint list.
+
+The opt-in real-mint suite lives in
+`physical-router-test-automation/tests/browser/tollgate-real-mints.spec.mjs`
+with `scripts/bench/real_mint_probe.py`; the deterministic stub suite remains
+the CI regression.
+
 ## How to test the fixes manually on a GL-MT3000
 
 You need:
